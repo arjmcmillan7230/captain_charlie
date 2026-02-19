@@ -1,0 +1,1294 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captain Charlie Charters — Phase 3 Wireframe Mockup</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #333; background: #fff; }
+
+/* Container */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+/* Navigation */
+.nav {
+    position: sticky; top: 0; background: #f0f0f0; border-bottom: 2px solid #333;
+    padding: 12px 24px; z-index: 100; display: flex; justify-content: space-between; align-items: center;
+}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.nav-logo {
+    width: 32px; height: 32px; border-radius: 50%; border: 2px solid #333;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; color: #666; background: #fff;
+}
+.nav-brand { font-weight: bold; font-size: 13px; }
+.nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-btn {
+    padding: 6px 12px; border: 1px solid #999; background: #fff; cursor: pointer;
+    font-size: 11px; font-family: Arial, sans-serif;
+}
+.nav-btn.active { border: 2px solid #333; background: #ddd; font-weight: bold; }
+.nav-btn.util {
+    background: #e8e8e8; border: 1px solid #666; font-size: 10px;
+}
+
+/* Status Banner */
+.status-banner {
+    background: #d1ecf1; border-bottom: 2px solid #0c5460; padding: 12px 24px;
+    text-align: center; font-size: 12px; color: #0c5460;
+}
+
+/* Pages */
+.page { display: none; padding: 24px 0; }
+.page.active { display: block; }
+
+/* Page Title */
+.page-title { font-size: 16px; margin-bottom: 20px; color: #666; }
+
+/* Wire Box */
+.wire-box {
+    border: 2px dashed #999; padding: 12px; margin-bottom: 12px; background: #fafafa;
+}
+.wire-box.no-border { border: none; background: transparent; }
+
+/* Box Label */
+.box-label {
+    font-size: 10px; color: #666; text-transform: uppercase; margin-bottom: 8px;
+    font-weight: bold; letter-spacing: 0.5px;
+}
+
+/* Editable Fields */
+.edit-input, .edit-textarea {
+    width: 100%; padding: 8px; border: 1px solid #ccc; font-size: 13px;
+    font-family: Arial, sans-serif; background: #fff;
+}
+.edit-input.small, .edit-textarea.small { font-size: 11px; }
+.edit-textarea { min-height: 60px; resize: vertical; }
+
+/* Image Placeholders */
+.placeholder {
+    border: 2px dashed #999; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #999; text-align: center; background: #f5f5f5;
+}
+
+/* Buttons */
+.btn-primary {
+    padding: 10px 20px; font-size: 11px; border: 2px solid #333; background: #e0e0e0;
+    cursor: default; font-family: Arial, sans-serif; display: inline-block;
+}
+.btn-secondary {
+    padding: 10px 20px; font-size: 11px; border: 1px solid #999; background: #fff;
+    cursor: default; font-family: Arial, sans-serif; display: inline-block;
+}
+
+/* Hint */
+.hint { font-size: 10px; color: #999; margin: 8px 0; }
+
+/* Grid */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* Utility */
+.flex { display: flex; }
+.flex-center { justify-content: center; align-items: center; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }
+.gap-32 { gap: 32px; }
+.text-center { text-align: center; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+
+/* Print */
+@media print { .nav { position: relative; } .status-banner { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<div class="nav">
+    <div class="nav-left">
+        <div class="nav-logo">CC</div>
+        <span class="nav-brand">Captain Charlie Charters</span>
+    </div>
+    <div class="nav-right">
+        <button class="nav-btn active" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" onclick="showPage('about')">About</button>
+        <button class="nav-btn" onclick="showPage('stingray')">Stingray City</button>
+        <button class="nav-btn" onclick="showPage('adventures')">Adventures</button>
+        <button class="nav-btn" onclick="showPage('fishing')">Fishing</button>
+        <button class="nav-btn" onclick="showPage('gallery')">Gallery</button>
+        <button class="nav-btn" onclick="showPage('reviews')">Reviews</button>
+        <button class="nav-btn" onclick="showPage('contact')">Book Now</button>
+        <button class="nav-btn" onclick="showPage('faq')">FAQ</button>
+        <span style="border-left: 1px solid #999; height: 20px; margin: 0 4px;"></span>
+        <button class="nav-btn util" onclick="downloadEdits()">💾 Download My Edits</button>
+        <button class="nav-btn util" onclick="window.print()">🖨️ Print/PDF</button>
+    </div>
+</div>
+
+<!-- STATUS BANNER -->
+<div class="status-banner">
+    ✅ <strong>Your edits are auto-saved!</strong> Changes save automatically as you type. Click "Download My Edits" to save your work as a file.
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- HOME PAGE -->
+<!-- ============================================================ -->
+<div id="home" class="page active">
+    <h2 class="page-title">HOME PAGE WIREFRAME</h2>
+
+    <!-- HERO SECTION -->
+    <div class="wire-box">
+        <div class="box-label">[HERO SECTION - Full Height - 100vh]</div>
+        <div class="placeholder" style="height: 400px; margin-bottom: 12px;">
+            [HERO IMAGE - Full Width - 16:9 ratio]<br>
+            Boat lifestyle photo — woman on bow with pineapple, Caribbean horizon<br>
+            OR couple jumping into turquoise water
+        </div>
+        <input type="text" class="edit-input small mb-8" value="Private Boat Charters in Grand Cayman" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-8" value="Cayman's Ultimate Boating Experience" style="font-size: 28px; font-weight: bold;">
+        <textarea class="edit-textarea mb-12">Your boat. Your captain. Your adventure. Captain Charlie Charters offers private fishing trips, Stingray City tours, and snorkeling excursions tailored to your crew — from first-time visitors to seasoned anglers.</textarea>
+        <div class="flex gap-12 mb-8">
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+            <span class="btn-secondary">[SECONDARY CTA] Explore Our Trips</span>
+        </div>
+        <div class="hint">Pricing Hook: Private charters from $900 — you choose the experience.</div>
+        <div class="hint">[Hover: WhatsApp button opens wa.me link. Explore Our Trips scrolls to services section]</div>
+    </div>
+
+    <!-- QUICK NAV BUTTONS -->
+    <div class="wire-box">
+        <div class="box-label">[QUICK NAVIGATION BUTTONS - 4 Visual Buttons Below Hero]</div>
+        <div class="hint mb-8">[Each button has icon/photo + label, links to relevant page]</div>
+        <div class="grid-4">
+            <div style="border: 2px dashed #999; padding: 20px; text-align: center;">
+                <div class="placeholder" style="height: 80px; margin-bottom: 8px;">[ICON/PHOTO]<br>Stingray image</div>
+                <input type="text" class="edit-input small" value="Stingray City" style="text-align: center; font-weight: bold;">
+                <div class="hint">[Links to → Stingray City Tours page]</div>
+            </div>
+            <div style="border: 2px dashed #999; padding: 20px; text-align: center;">
+                <div class="placeholder" style="height: 80px; margin-bottom: 8px;">[ICON/PHOTO]<br>Snorkeling/reef image</div>
+                <input type="text" class="edit-input small" value="Snorkeling &amp; Reef" style="text-align: center; font-weight: bold;">
+                <div class="hint">[Links to → Snorkeling &amp; Adventures page]</div>
+            </div>
+            <div style="border: 2px dashed #999; padding: 20px; text-align: center;">
+                <div class="placeholder" style="height: 80px; margin-bottom: 8px;">[ICON/PHOTO]<br>Fishing action image</div>
+                <input type="text" class="edit-input small" value="Deep Sea Fishing" style="text-align: center; font-weight: bold;">
+                <div class="hint">[Links to → Deep Sea Fishing page]</div>
+            </div>
+            <div style="border: 2px dashed #999; padding: 20px; text-align: center;">
+                <div class="placeholder" style="height: 80px; margin-bottom: 8px;">[ICON/PHOTO]<br>Rum Point / combo image</div>
+                <input type="text" class="edit-input small" value="Stingrays + Rum Point" style="text-align: center; font-weight: bold;">
+                <div class="hint">[Links to → Snorkeling &amp; Adventures (combo section). Signature combo experience.]</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VALUE PROPOSITION -->
+    <div class="wire-box">
+        <div class="box-label">[VALUE PROPOSITION SECTION]</div>
+        <input type="text" class="edit-input small mb-8" value="Why Captain Charlie?" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-12" value="Not Just Another Boat. Your Own Private Adventure." style="font-size: 20px; font-weight: bold;">
+        <div class="grid-2" style="gap: 16px;">
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <input type="text" class="edit-input mb-8" value="Private Charters Only" style="font-weight: bold;">
+                <textarea class="edit-textarea">No strangers. No crowds. Every trip is a private charter — just you, your group, and Captain Charlie. Go at your own pace, do what you want, and make memories that are actually yours.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <input type="text" class="edit-input mb-8" value="Local Expertise, Personal Touch" style="font-weight: bold;">
+                <textarea class="edit-textarea">Captain Charlie knows these waters like the back of his hand. You're not getting a script — you're getting a local captain who knows exactly where the stingrays are playing, the reefs are popping, and the fish are biting.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <input type="text" class="edit-input mb-8" value="Family-Friendly, Everyone Welcome" style="font-weight: bold;">
+                <textarea class="edit-textarea">Whether you've got little ones on their first boat ride or grandparents along for the adventure, every trip is tailored to your group. No experience needed — just bring your sense of adventure.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <input type="text" class="edit-input mb-8" value="You Choose the Experience" style="font-weight: bold;">
+                <textarea class="edit-textarea">Snorkel in the morning, visit Stingray City after lunch, and end the day with mudslides at Rum Point? You call the shots. Our charters are fully customisable — you choose your hours and build your perfect day on the water.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOCIAL PROOF / TRUST SIGNALS -->
+    <div class="wire-box">
+        <div class="box-label">[SOCIAL PROOF / TRUST SIGNALS SECTION]</div>
+        <input type="text" class="edit-input small mb-8" value="Don't Just Take Our Word for It" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-12" value="Hundreds of Happy Guests. Real Stories. Real Adventures." style="font-size: 20px; font-weight: bold;">
+        <div class="hint mb-8">[Carousel or rotating testimonials — 3 featured reviews]</div>
+        <div class="grid-3">
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">[META] Combo Charter | ★★★★★ | March 2022</div>
+                <textarea class="edit-textarea" style="min-height: 100px;">"Charlie and Ray were AWESOME! My family booked a charter to do some deep sea fishing and Stingray City. We ended up also snorkeling and visiting starfish island. We all had a fantastic time. Charlie and Ray were both friendly and knowledgeable. We felt safe with them on the boat and had an absolutely wonderful time."</textarea>
+                <input type="text" class="edit-input small" value="— Family Group, March 2022" style="margin-top: 8px; color: #666;">
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">[META] Deep Sea Fishing + Stingray City | ★★★★★ | Jan 2020</div>
+                <textarea class="edit-textarea" style="min-height: 100px;">"Charlie and PJ went above and beyond to ensure we had a good time. We wrapped up with a sunset visit to Stingray City that was the highlight of our entire trip. We were the only boat in sight, feeding the stingrays as the sun was setting over the island. Really, really awesome."</textarea>
+                <input type="text" class="edit-input small" value="— Couple, January 2020" style="margin-top: 8px; color: #666;">
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">[META] Snorkeling + Stingray City | ★★★★★ | March 2022</div>
+                <textarea class="edit-textarea" style="min-height: 100px;">"The captain was friendly and knowledgeable and made us feel at home. He went above and beyond to make sure we had a great time. When I spotted a large conch shell while snorkeling, he dove down to get it, cleaned it, and dropped it off at our hotel the next day. Highly recommend!"</textarea>
+                <input type="text" class="edit-input small" value="— Guest, March 2022" style="margin-top: 8px; color: #666;">
+            </div>
+        </div>
+        <div class="hint mb-8" style="margin-top: 12px;">[TRUST BADGE ROW — Horizontal layout]</div>
+        <div class="grid-4">
+            <div style="border: 1px solid #ccc; padding: 12px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 4px;">[TRIPADVISOR BADGE]</div>
+                <div class="hint">TripAdvisor Rating + Link</div>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 4px;">[GOOGLE REVIEWS BADGE]</div>
+                <div class="hint">Google Reviews Rating</div>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 4px;">[BADGE ICON]</div>
+                <div class="hint">Private Charters Since 2013</div>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 4px;">[BADGE ICON]</div>
+                <div class="hint">Licensed &amp; Insured</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES OVERVIEW -->
+    <div class="wire-box">
+        <div class="box-label">[SERVICES OVERVIEW SECTION]</div>
+        <input type="text" class="edit-input small mb-8" value="Your Day, Your Way" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-12" value="Choose Your Adventure. Starting at $900." style="font-size: 20px; font-weight: bold;">
+        <div class="grid-4">
+            <!-- Stingray City -->
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 160px; margin-bottom: 8px;">[SERVICE IMAGE - 4:3 ratio]<br>Family stingray photo</div>
+                <input type="text" class="edit-input mb-8" value="Stingray City Tours" style="font-weight: bold;">
+                <textarea class="edit-textarea" style="min-height: 70px;">Swim, play, and take photos with the famous friendly stingrays of Grand Cayman's North Sound. Add snorkeling, Starfish Point, or a Rum Point stop to make it a full experience.</textarea>
+                <div style="margin-top: 8px;"><span class="btn-secondary">[LINK] Explore Stingray City →</span></div>
+            </div>
+            <!-- Snorkeling -->
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 160px; margin-bottom: 8px;">[SERVICE IMAGE - 4:3 ratio]<br>Snorkelers or couple jumping</div>
+                <input type="text" class="edit-input mb-8" value="Snorkeling &amp; Adventures" style="font-weight: bold;">
+                <textarea class="edit-textarea" style="min-height: 70px;">Discover vibrant coral reefs teeming with tropical fish, visit Starfish Point, or build your own custom day on the water. Mix and match activities for the ultimate Grand Cayman experience.</textarea>
+                <div style="margin-top: 8px;"><span class="btn-secondary">[LINK] See All Adventures →</span></div>
+            </div>
+            <!-- Fishing -->
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 160px; margin-bottom: 8px;">[SERVICE IMAGE - 4:3 ratio]<br>Mahi catch photo</div>
+                <input type="text" class="edit-input mb-8" value="Deep Sea Fishing" style="font-weight: bold;">
+                <textarea class="edit-textarea" style="min-height: 70px;">Chase Mahi-Mahi, Wahoo, Tuna, and Marlin in some of the Caribbean's richest waters. Half-day and full-day private charters for all skill levels.</textarea>
+                <div style="margin-top: 8px;"><span class="btn-secondary">[LINK] View Fishing Trips →</span></div>
+            </div>
+            <!-- Combo -->
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 160px; margin-bottom: 8px;">[SERVICE IMAGE - 4:3 ratio]<br>Stingray City wide or Rum Point</div>
+                <input type="text" class="edit-input mb-8" value="Stingrays + Rum Point" style="font-weight: bold;">
+                <textarea class="edit-textarea" style="min-height: 70px;">The ultimate combo. Visit Stingray City, then cruise over to Rum Point for mudslides on the beach. The perfect Grand Cayman day, starting at $900.</textarea>
+                <div style="margin-top: 8px;"><span class="btn-secondary">[LINK] Plan Your Combo →</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT / STORY TEASER -->
+    <div class="wire-box">
+        <div class="box-label">[ABOUT / STORY TEASER SECTION]</div>
+        <div class="grid-2">
+            <div class="placeholder" style="height: 300px;">[CAPTAIN PHOTO - 1:1 or 3:4 ratio]<br>Branded crew photo — Captain Charlie in rash guard</div>
+            <div style="padding: 12px;">
+                <input type="text" class="edit-input small mb-8" value="Meet Your Captain" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+                <input type="text" class="edit-input mb-8" value="The Man Behind the Wheel" style="font-size: 20px; font-weight: bold;">
+                <textarea class="edit-textarea mb-12" style="min-height: 100px;">Captain Charlie arrived in the Cayman Islands from Jamaica in 2004 on a sailboat — just before Hurricane Ivan changed everything. He stayed to help rebuild, fell in love with the island, and has been running private charters since 2013. Every trip comes with local knowledge, genuine warmth, and the kind of experience that turns a good day into a great story.</textarea>
+                <span class="btn-secondary">[LINK] Read Charlie's Story →</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="wire-box">
+        <div class="box-label">[FINAL CTA SECTION - Full Width Background Image]</div>
+        <div class="placeholder" style="height: 60px; margin-bottom: 12px;">[BACKGROUND IMAGE - Full Width]<br>Couple jumping into water or wide Stingray City shot</div>
+        <div class="text-center" style="padding: 20px;">
+            <input type="text" class="edit-input mb-8" value="Ready for the Ultimate Boating Experience?" style="font-size: 22px; font-weight: bold; text-align: center;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Your perfect day on the water is one message away. Stingray City, snorkeling, deep sea fishing, Rum Point mudslides — or all of the above. Private charters from $900. You choose the adventure.</textarea>
+            <div class="flex flex-center gap-12">
+                <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+                <span class="btn-secondary">[SECONDARY] Or email us — we'll get back to you within the hour.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="wire-box">
+        <div class="box-label">[FOOTER]</div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px;">
+            <!-- Brand Column -->
+            <div>
+                <div class="flex gap-8 mb-8" style="align-items: center;">
+                    <div class="nav-logo">CC</div>
+                    <input type="text" class="edit-input" value="Captain Charlie Charters" style="font-weight: bold; width: auto;">
+                </div>
+                <input type="text" class="edit-input small mb-8" value="Cayman's Ultimate Boating Experience" style="color: #666; font-style: italic;">
+                <textarea class="edit-textarea small">Private boat charters in Grand Cayman. Stingray City tours, snorkeling adventures, deep sea fishing, and custom ocean experiences. Your boat. Your captain. Your adventure.</textarea>
+                <div class="hint" style="margin-top: 12px;">[NEWSLETTER SIGNUP MODULE]</div>
+                <input type="text" class="edit-input small mb-8" value="Stay in the Loop" style="font-weight: bold; margin-top: 4px;">
+                <input type="text" class="edit-input small mb-8" value="Get trip deals, fishing reports, and Captain Charlie updates delivered to your inbox." style="color: #666;">
+                <div class="flex gap-8">
+                    <input type="text" class="edit-input small" value="Your email address" style="flex: 1; color: #999;">
+                    <span class="btn-primary" style="font-size: 10px; padding: 6px 12px;">Sign Me Up</span>
+                </div>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <div style="font-weight: bold; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Quick Links</div>
+                <div class="hint">Stingray City</div>
+                <div class="hint">Adventures</div>
+                <div class="hint">Fishing</div>
+                <div class="hint">Gallery</div>
+                <div class="hint">Reviews</div>
+                <div class="hint">About</div>
+                <div class="hint">FAQ</div>
+            </div>
+            <!-- Contact -->
+            <div>
+                <div style="font-weight: bold; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Contact</div>
+                <div class="hint">WhatsApp (Primary)</div>
+                <div class="hint">Phone: 345.324.1178</div>
+                <div class="hint">Email: [CLIENT TO PROVIDE]</div>
+                <div class="hint">Camana Bay Marina</div>
+            </div>
+            <!-- Social -->
+            <div>
+                <div style="font-weight: bold; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Follow Us</div>
+                <div class="hint">[Instagram Icon + Link]</div>
+                <div class="hint">[Facebook Icon + Link]</div>
+                <div class="hint">[LinkedIn Icon + Link]</div>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #ccc; margin-top: 16px; padding-top: 12px; text-align: center;">
+            <input type="text" class="edit-input small" value="© 2026 Captain Charlie Charters. All rights reserved." style="text-align: center; color: #666;">
+            <div class="hint">Privacy Policy | Terms of Service</div>
+        </div>
+    </div>
+
+    <!-- COOKIE BANNER -->
+    <div class="wire-box">
+        <div class="box-label">[COOKIE CONSENT BANNER - Fixed Bottom Overlay]</div>
+        <div class="flex" style="align-items: center; justify-content: space-between; padding: 8px;">
+            <input type="text" class="edit-input small" value="We use cookies to improve your experience on our site. By continuing to browse, you agree to our use of cookies." style="flex: 1; margin-right: 12px;">
+            <span class="btn-primary" style="font-size: 10px; padding: 6px 12px; white-space: nowrap;">Got It</span>
+            <span class="btn-secondary" style="font-size: 10px; padding: 6px 12px; margin-left: 8px; white-space: nowrap;">Privacy Policy</span>
+        </div>
+    </div>
+
+    <!-- MOBILE FLOATING BUTTONS -->
+    <div class="wire-box">
+        <div class="box-label">[MOBILE UTILITY NAVIGATION - Floating Bottom Buttons - Mobile Only]</div>
+        <div class="hint">WhatsApp floating icon — primary contact method. Opens chat with Captain Charlie.</div>
+        <div class="hint">Click-to-Call floating icon — secondary. Calls 345.324.1178.</div>
+        <div class="flex gap-12" style="margin-top: 8px;">
+            <div class="placeholder" style="width: 48px; height: 48px; border-radius: 50%;">[WA]</div>
+            <div class="placeholder" style="width: 48px; height: 48px; border-radius: 50%;">[📞]</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ABOUT PAGE -->
+<!-- ============================================================ -->
+<div id="about" class="page">
+    <h2 class="page-title">ABOUT PAGE WIREFRAME</h2>
+
+    <!-- Hero -->
+    <div class="wire-box">
+        <div class="box-label">[HERO / INTRODUCTION SECTION]</div>
+        <input type="text" class="edit-input small mb-8" value="About Captain Charlie Charters" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-8" value="Your Captain. Your Friend. Your Guide to Grand Cayman." style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Captain Charlie Charters isn't a big tour company with a fleet of anonymous boats. It's one captain, one crew, and one mission: to give you the best day you'll ever experience on your trip.</textarea>
+    </div>
+
+    <!-- Brand Story -->
+    <div class="wire-box">
+        <div class="box-label">[BRAND STORY SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="From Jamaica to Grand Cayman" style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea mb-12" style="min-height: 120px;">Captain Charlie arrived in the Cayman Islands from Jamaica in 2004, sailing in on a sailboat just before Hurricane Ivan devastated the island. When the storm passed, the government opened opportunities for people willing to help rebuild — and Charlie stayed.
+
+A local named Ellen Banks from Native Watersports recognised Charlie's natural talent on the water and helped him get his first permit in the Cayman Islands. He went on to work with several charter companies, learning the waters, the reefs, and the rhythms of island life. In 2013, he launched Captain Charlie Charters — and he's been giving guests the best day of their vacation ever since.
+
+Every charter is personal. Charlie doesn't hand you off to a stranger — he's your captain for the day. He knows where the stingrays gather, which hidden reef has the best snorkeling you've ever seen, and exactly when to stop at Rum Point for mudslides. And he's going to make sure you have a grand time getting there.</textarea>
+        <div class="placeholder" style="height: 250px;">[STORY IMAGE - Full Width or 16:9]<br>Captain Charlie on boat / lifestyle photo from early days</div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="wire-box">
+        <div class="box-label">[WHY CHOOSE US SECTION]</div>
+        <input type="text" class="edit-input mb-12" value="What Makes Us Different" style="font-size: 20px; font-weight: bold;">
+        <div class="grid-3">
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Private charters only" style="font-weight: bold;">
+                <textarea class="edit-textarea small">No group tours, no strangers on your boat. It's your trip, your way.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Captain-led, every time" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Charlie or his experienced crew are on every charter. You're not getting a random employee — you're getting the owner's expertise.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="All skill levels welcome" style="font-weight: bold;">
+                <textarea class="edit-textarea small">First time on a boat? Seasoned angler? We tailor the experience to you.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Fully licensed &amp; insured" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Safety first, always. Fully credentialed and Coast Guard compliant.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Flexible scheduling" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Half-day, full-day, sunrise, sunset. We work around your vacation.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="You curate the experience" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Choose your hours, mix your activities, and build the perfect day. Our 3-hour minimum starts at just $900.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Vessel -->
+    <div class="wire-box">
+        <div class="box-label">[THE VESSEL SECTION - Wild Card]</div>
+        <input type="text" class="edit-input mb-8" value="Meet Wild Card" style="font-size: 20px; font-weight: bold;">
+        <div class="grid-2">
+            <div>
+                <textarea class="edit-textarea mb-12" style="min-height: 80px;">Our primary vessel is Wild Card, a 41-foot Luhrs Express Sport Fisher built for both serious fishing and comfortable cruising. She accommodates up to 12 guests for tours and excursions (fishing trips are capped at 6–8 for comfort and space).</textarea>
+                <div style="font-weight: bold; font-size: 12px; margin-bottom: 8px;">On Board:</div>
+                <textarea class="edit-textarea small" style="min-height: 180px;">• Shimano fishing equipment (high-end rods and reels)
+• GPS, fish finders, and full electronics suite
+• Starlink satellite internet — stay connected on the water
+• Bluetooth stereo and TV for entertainment
+• Fridge, freezer, and Yeti coolers
+• Complimentary refreshments: local beers, bottled spring water, Diet Coke, and chips
+• Fresh water wash-down after water activities
+• Comfortable seating — including child-friendly areas
+• Full safety gear and life jackets for all ages</textarea>
+                <textarea class="edit-textarea small" style="margin-top: 8px;">Need a bigger setup? Captain Charlie also has access to a 35-foot Ocean Pro and other vessels including centre consoles and Intrepid boats. For groups over 12, a two-boat package can be arranged. Food platters and catering can be arranged for an additional cost — inquire when booking.</textarea>
+            </div>
+            <div>
+                <div class="placeholder" style="height: 300px;">[VESSEL IMAGE - Wild Card - 4:3 ratio]<br>41-foot Luhrs Express Sport Fisher — exterior shot</div>
+                <div class="placeholder" style="height: 150px; margin-top: 12px;">[VESSEL INTERIOR - 16:9 ratio]<br>Interior / deck shot showing amenities</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About CTA -->
+    <div class="wire-box">
+        <div class="box-label">[ABOUT PAGE CTA SECTION]</div>
+        <div class="text-center" style="padding: 20px;">
+            <input type="text" class="edit-input mb-8" value="Ready to Meet Captain Charlie?" style="font-size: 20px; font-weight: bold; text-align: center;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Message him on WhatsApp and start planning your perfect day on the water.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+            <div class="hint" style="margin-top: 8px;">Or call 345.324.1178</div>
+        </div>
+    </div>
+
+    <!-- Footer Ref -->
+    <div class="wire-box no-border">
+        <div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STINGRAY CITY TOURS PAGE -->
+<!-- ============================================================ -->
+<div id="stingray" class="page">
+    <h2 class="page-title">STINGRAY CITY TOURS PAGE WIREFRAME</h2>
+
+    <!-- Hero -->
+    <div class="wire-box">
+        <div class="box-label">[HERO SECTION - Full Width Image]</div>
+        <div class="placeholder" style="height: 350px; margin-bottom: 12px;">[HERO IMAGE - Full Width - 16:9]<br>Family stingray photo or wide Stingray City sandbar shot</div>
+        <input type="text" class="edit-input small mb-8" value="Stingray City Tours" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-8" value="Swim with Stingrays. Smile for Days." style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Stingray City is the most famous attraction in the Cayman Islands — and for good reason. These gentle, friendly stingrays gather in the shallow sandbars of Grand Cayman's North Sound, and they're waiting to meet you. With Captain Charlie, you get a private tour without the crowds, the rush, or the megaphone.</textarea>
+    </div>
+
+    <!-- What to Expect -->
+    <div class="wire-box">
+        <div class="box-label">[WHAT TO EXPECT SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Your Private Stingray City Experience" style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea mb-12">Forget the packed group tours with 40 people on a catamaran. With Captain Charlie, your group gets the sandbar experience on your terms. Wade into waist-deep, crystal-clear water and let the stingrays glide right up to you. Feed them, hold them, and get that once-in-a-lifetime photo.</textarea>
+
+        <!-- 3 Stops -->
+        <div class="grid-3">
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 140px; margin-bottom: 8px;">[STOP IMAGE - 4:3]<br>Stingray sandbar interaction</div>
+                <input type="text" class="edit-input mb-8" value="Stop 1: Stingray City Sandbar" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 100px;">The main event. Stand in shallow, warm water and interact with the Southern Stingrays that have been gathering here for decades. They're gentle, curious, and surprisingly soft. Captain Charlie and his crew will show you how to hold them, feed them, and even get a "stingray kiss" for good luck. Use your own phone for photos or the crew will snap them for you at no extra charge.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 140px; margin-bottom: 8px;">[STOP IMAGE - 4:3]<br>Coral reef snorkeling</div>
+                <input type="text" class="edit-input mb-8" value="Stop 2: Coral Gardens Snorkel" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 100px;">A beautiful shallow reef teeming with tropical fish — Sergeant Majors, Blue Tangs, and dozens of colourful species. Like swimming in a big aquarium. The water is about 8–10 feet deep, calm, clear, and perfect for all levels.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="placeholder" style="height: 140px; margin-bottom: 8px;">[STOP IMAGE - 4:3]<br>Starfish in shallow water</div>
+                <input type="text" class="edit-input mb-8" value="Stop 3: Starfish Point" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 100px;">A serene, shallow beach where you can spot dozens of large red starfish in their natural habitat. Great for photos, wading, and relaxing.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Combo -->
+    <div class="wire-box">
+        <div class="box-label">[ULTIMATE COMBO SECTION - Stingrays + Rum Point]</div>
+        <input type="text" class="edit-input mb-8" value="Stingrays, Snorkeling &amp; Mudslides at Rum Point" style="font-size: 20px; font-weight: bold;">
+        <div class="grid-2">
+            <div>
+                <textarea class="edit-textarea mb-12" style="min-height: 80px;">Want the full Grand Cayman experience in one trip? Combine your Stingray City visit with a cruise to Rum Point — a laid-back beach bar where you can kick back with a famous Cayman mudslide, soak up the sun, and end the day in total paradise. This is the trip your friends back home will be jealous of.</textarea>
+                <div class="hint">Starts at $900 — 3-hour minimum, up to 8 guests. You choose how long to stay and what to add.</div>
+            </div>
+            <div class="placeholder" style="height: 200px;">[COMBO IMAGE - 16:9]<br>Rum Point beach bar or combo experience shot</div>
+        </div>
+    </div>
+
+    <!-- Perfect for Families -->
+    <div class="wire-box">
+        <div class="box-label">[FAMILY-FRIENDLY SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Perfect for Families" style="font-size: 18px; font-weight: bold;">
+        <textarea class="edit-textarea">Stingray City is one of the most family-friendly attractions in the Caribbean. The sandbar is shallow enough for kids to stand, the stingrays are gentle, and the water is warm year-round. Captain Charlie has been taking families out since 2013 and knows how to make it magical for the little ones.</textarea>
+    </div>
+
+    <!-- Pricing -->
+    <div class="wire-box">
+        <div class="box-label">[PRICING TABLE]</div>
+        <div class="hint mb-8">[Pricing table from approved content]</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <tbody><tr style="background: #eee; font-weight: bold;">
+                <td style="padding: 8px; border: 1px solid #ccc;">Experience</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Price</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Details</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Stingray City + Snorkeling + Starfish Point</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $900</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">3-hour minimum. Up to 8 guests. Fully customisable.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Stingrays + Rum Point Combo</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $900</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">3-hour minimum. Add Rum Point for drinks and beach time.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Extended Tour (4+ hours)</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $1,200</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">More time on the water. Add extra stops and activities.</td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <!-- What's Included -->
+    <div class="wire-box">
+        <div class="box-label">[WHAT'S INCLUDED]</div>
+        <textarea class="edit-textarea small" style="min-height: 120px;">• Private boat charter aboard Wild Card
+• Snorkeling gear (masks, fins, snorkels)
+• Squid for stingray feeding
+• Complimentary drinks: local beers, spring water, Diet Coke, chips
+• Captain Charlie and crew as your personal guides
+• Photos taken by crew (no extra charge)
+• Fresh water wash-down</textarea>
+    </div>
+
+    <!-- CTA -->
+    <div class="wire-box">
+        <div class="box-label">[STINGRAY CITY CTA SECTION]</div>
+        <div class="text-center" style="padding: 20px;">
+            <input type="text" class="edit-input mb-8" value="Ready to Meet the Stingrays?" style="font-size: 20px; font-weight: bold; text-align: center;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Book your private Stingray City tour and skip the crowds. Starting at $900.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SNORKELING & ADVENTURES PAGE -->
+<!-- ============================================================ -->
+<div id="adventures" class="page">
+    <h2 class="page-title">SNORKELING &amp; ADVENTURES PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[HERO SECTION - Full Width Image]</div>
+        <div class="placeholder" style="height: 350px; margin-bottom: 12px;">[HERO IMAGE - Full Width - 16:9]<br>Snorkelers or turquoise water scene</div>
+        <input type="text" class="edit-input small mb-8" value="Snorkeling &amp; Ocean Adventures" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-8" value="Discover What's Below the Surface" style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Grand Cayman's crystal-clear waters hide an underwater world that will take your breath away. Tropical reefs teeming with Sergeant Majors, Blue Tangs, and dozens of colourful species — it's like swimming in a giant aquarium. Every trip with Captain Charlie is a front-row seat to the Caribbean's best marine life.</textarea>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[SNORKELING TRIPS SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Explore Grand Cayman's Reefs" style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea">Whether you're an experienced free diver or trying snorkeling for the first time, we'll take you to the best spots based on conditions. Our snorkeling takes place on tropical reefs in about 8–10 feet of calm, clear water. Expect colourful coral gardens, schools of tropical fish, and the chance to spot turtles and rays.</textarea>
+        <div class="placeholder" style="height: 200px; margin-top: 12px;">[SNORKELING IMAGE - Full Width - 16:9]<br>Underwater reef shot or snorkelers</div>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[COMBO TOURS SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Build Your Perfect Day" style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea mb-12">Can't decide between activities? Don't. Our combo charters let you mix and match into one incredible day. Popular combos include:</textarea>
+        <textarea class="edit-textarea small mb-12" style="min-height: 90px;">• Stingray City + Coral Gardens snorkel + Starfish Point
+• Stingray City + Rum Point for mudslides and beach time
+• Morning fishing + afternoon snorkeling
+• Half-day fishing + Stingray City stop
+• Full-day island-hopping adventure</textarea>
+        <div class="hint">Every trip starts at $900 for a 3-hour minimum. You choose the hours and the activities — we make it happen.</div>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[RUM POINT EXPERIENCE SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Stingrays, Snorkeling &amp; Mudslides" style="font-size: 20px; font-weight: bold;">
+        <div class="grid-2">
+            <textarea class="edit-textarea" style="min-height: 80px;">This is the trip that captures everything Grand Cayman has to offer in one perfect day. Visit Stingray City, snorkel the reefs, then cruise to Rum Point — a laid-back beach bar where you can sip on famous mudslides, relax on the sand, and soak up the Caribbean vibes. It's the ultimate Grand Cayman combo.</textarea>
+            <div class="placeholder" style="height: 200px;">[RUM POINT IMAGE - 4:3]<br>Rum Point beach bar scene</div>
+        </div>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[CUSTOM CHARTERS SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Your Boat. Your Itinerary. Your Day." style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea">Got something special in mind? Sunset cruise, birthday celebration, proposal on the water, or just a lazy day cruising the coastline? Captain Charlie will work with you to create a one-of-a-kind experience. For groups over 12, a two-boat package can be arranged. Food platters and catering available for an additional cost.</textarea>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[PRICING TABLE]</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <tbody><tr style="background: #eee; font-weight: bold;">
+                <td style="padding: 8px; border: 1px solid #ccc;">Experience</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Price</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Details</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">3-Hour Minimum (Any Activity Mix)</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $900</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Up to 6–8 guests. Choose snorkeling, Stingray City, Rum Point, or any combo.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Half Day (4 Hours)</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $1,200</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Extended time for multi-stop adventures.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Full Day (8 Hours)</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">$2,700</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">The complete Grand Cayman experience. All activities available.</td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[ADVENTURES CTA SECTION]</div>
+        <div class="text-center" style="padding: 20px;">
+            <input type="text" class="edit-input mb-8" value="Your Adventure Starts Here" style="font-size: 20px; font-weight: bold; text-align: center;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Private charters from $900. You choose the experience — Captain Charlie makes it happen.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DEEP SEA FISHING PAGE -->
+<!-- ============================================================ -->
+<div id="fishing" class="page">
+    <h2 class="page-title">DEEP SEA FISHING PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[HERO SECTION - Full Width Image]</div>
+        <div class="placeholder" style="height: 350px; margin-bottom: 12px;">[HERO IMAGE - Full Width - 16:9]<br>Mahi catch photo — angler with fish</div>
+        <input type="text" class="edit-input small mb-8" value="Deep Sea Fishing Charters" style="text-transform: uppercase; letter-spacing: 1px; color: #666;">
+        <input type="text" class="edit-input mb-8" value="Reel in the Big One. We Know Where They're Hiding." style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Grand Cayman sits on the edge of the Cayman Trench — one of the deepest points in the Caribbean. That means world-class deep sea fishing just minutes from the dock. Whether you're chasing Mahi-Mahi, Wahoo, Yellowfin Tuna, or the elusive Blue Marlin, Captain Charlie will put you on the fish.</textarea>
+    </div>
+
+    <!-- Trophy Species -->
+    <div class="wire-box">
+        <div class="box-label">[TROPHY SPECIES SECTION]</div>
+        <input type="text" class="edit-input mb-8" value="Grand Cayman's Trophy Species" style="font-size: 20px; font-weight: bold;">
+        <textarea class="edit-textarea mb-12">The waters around Grand Cayman are teeming with game fish year-round. The barrier reef drops off quickly into deep blue water, which means you're fishing in prime territory within minutes of leaving Camana Bay Marina.</textarea>
+        <div class="grid-3">
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Mahi-Mahi (Dorado)" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Colourful, acrobatic fighters. Available year-round with peak season from March to June.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Wahoo" style="font-weight: bold;">
+                <textarea class="edit-textarea small">One of the fastest fish in the ocean. Best from November to March, often caught trolling the drop-off.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Yellowfin Tuna" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Powerful and delicious. Found at the 12-Mile Bank and along the deep edges of the reef.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Blue Marlin" style="font-weight: bold;">
+                <textarea class="edit-textarea small">The ultimate prize. Grand Cayman's deep waters offer genuine shots at these legendary billfish.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Sailfish" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Spectacular acrobats prized by sport fishers. Found in deep offshore waters.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <input type="text" class="edit-input mb-8" value="Barracuda" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Aggressive strikers found along the reef. Great fun on light tackle.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="wire-box">
+        <div class="box-label">[TRIP OPTIONS &amp; PRICING TABLE]</div>
+        <input type="text" class="edit-input mb-8" value="Choose Your Fishing Adventure" style="font-size: 20px; font-weight: bold;">
+        <div class="hint mb-8">All fishing gear, tackle, and bait included. Shimano equipment provided. Complimentary refreshments on board.</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <tbody><tr style="background: #eee; font-weight: bold;">
+                <td style="padding: 8px; border: 1px solid #ccc;">Trip</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Duration</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Price</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Details</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Reef Fishing (Inshore)</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">4 hours</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">$1,200</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Bottom fishing &amp; drift fishing. Up to 8 guests.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Deep Sea Fishing</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">4 hours</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">$1,500</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Offshore trolling. Up to 6 guests. +$100 per additional person.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Full Day Fishing</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">8 hours</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">$2,700</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Reef or deep sea. Reach the legendary 12-Mile Bank.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">Custom Combo</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Flexible</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">From $900</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Mix fishing with snorkeling, Stingray City, or Rum Point. 3-hour minimum.</td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <!-- What to Expect -->
+    <div class="wire-box">
+        <div class="box-label">[WHAT TO EXPECT - Step by Step]</div>
+        <input type="text" class="edit-input mb-12" value="Your Day on the Water" style="font-size: 20px; font-weight: bold;">
+        <div class="grid-4">
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <div class="hint mb-8">Step 1</div>
+                <input type="text" class="edit-input mb-8" value="Meet at Camana Bay Marina" style="font-weight: bold; font-size: 12px;">
+                <textarea class="edit-textarea small">We'll meet you at Camana Bay Marina bright and early. Hotel pickup is available for groups of 1–8. Captain Charlie will walk you through the plan for the day, show you the gear, and answer any questions.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <div class="hint mb-8">Step 2</div>
+                <input type="text" class="edit-input mb-8" value="Head Out" style="font-weight: bold; font-size: 12px;">
+                <textarea class="edit-textarea small">Within minutes, we're past the reef and into deep blue water. Captain Charlie will set the lines and put you in position. First time fishing? He'll teach you everything. Experienced angler? He'll put you on the fish.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <div class="hint mb-8">Step 3</div>
+                <input type="text" class="edit-input mb-8" value="Reel 'Em In" style="font-weight: bold; font-size: 12px;">
+                <textarea class="edit-textarea small">When the line goes tight, the real fun starts. The crew is there to help you fight, land, and photograph your catch. Every fish is a story worth telling.</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 12px;">
+                <div class="hint mb-8">Step 4</div>
+                <input type="text" class="edit-input mb-8" value="Celebrate" style="font-weight: bold; font-size: 12px;">
+                <textarea class="edit-textarea small">Head back to dock with your catch photos, a sun-kissed glow, and stories you'll be telling at dinner. We'll clean and fillet your catch at the dock — many local restaurants will cook it for you the same evening.</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- What's Included / What to Bring -->
+    <div class="wire-box">
+        <div class="box-label">[WHAT'S INCLUDED &amp; WHAT TO BRING - Two Columns]</div>
+        <div class="grid-2">
+            <div>
+                <div style="font-weight: bold; font-size: 13px; margin-bottom: 8px;">What's Included</div>
+                <textarea class="edit-textarea small" style="min-height: 120px;">• Shimano fishing tackle, rods, reels, bait, and lures
+• Experienced captain and crew
+• Complimentary drinks: local beers, spring water, Diet Coke, chips
+• Yeti coolers with ice
+• Fish cleaning and filleting at the dock
+• Photos of your catches
+• Fresh water wash-down</textarea>
+            </div>
+            <div>
+                <div style="font-weight: bold; font-size: 13px; margin-bottom: 8px;">What to Bring</div>
+                <textarea class="edit-textarea small" style="min-height: 120px;">• Sunscreen (reef-safe preferred)
+• Sunglasses and a hat
+• Light layers or rain jacket (just in case)
+• Snacks or lunch for full-day trips (or we can arrange catering)
+• Camera or phone for photos
+• Sense of adventure (required)</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="wire-box">
+        <div class="box-label">[DEEP SEA FISHING CTA SECTION]</div>
+        <div class="text-center" style="padding: 20px;">
+            <input type="text" class="edit-input mb-8" value="The Fish Are Waiting. Are You?" style="font-size: 20px; font-weight: bold; text-align: center;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Book your private fishing charter with Captain Charlie. Half-day from $1,200. Deep sea from $1,500.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GALLERY PAGE -->
+<!-- ============================================================ -->
+<div id="gallery" class="page">
+    <h2 class="page-title">GALLERY PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[GALLERY HERO]</div>
+        <input type="text" class="edit-input mb-8" value="See It for Yourself" style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Real guests. Real adventures. Real smiles. Browse photos from our charters and see why Captain Charlie's guests keep coming back year after year.</textarea>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[FILTER TABS - CMS Category Filter]</div>
+        <div class="flex gap-8 mb-12">
+            <span class="btn-primary" style="font-size: 10px;">All</span>
+            <span class="btn-secondary" style="font-size: 10px;">Stingray City</span>
+            <span class="btn-secondary" style="font-size: 10px;">Snorkeling</span>
+            <span class="btn-secondary" style="font-size: 10px;">Fishing</span>
+            <span class="btn-secondary" style="font-size: 10px;">Rum Point</span>
+            <span class="btn-secondary" style="font-size: 10px;">Scenery</span>
+        </div>
+        <div class="hint mb-8">[Masonry grid or lightbox gallery — pulls from Gallery Photos CMS collection]</div>
+        <div class="hint mb-8">[Each image opens in lightbox with caption by Captain Charlie]</div>
+        <div class="grid-3" style="gap: 12px;">
+            <div class="placeholder" style="height: 200px;">[GALLERY IMAGE 1]<br>CMS — Stingray City<br>"A great day at the sandbar"</div>
+            <div class="placeholder" style="height: 260px;">[GALLERY IMAGE 2]<br>CMS — Fishing<br>"Mahi catch of the day"</div>
+            <div class="placeholder" style="height: 180px;">[GALLERY IMAGE 3]<br>CMS — Snorkeling<br>"Coral Gardens reef"</div>
+            <div class="placeholder" style="height: 240px;">[GALLERY IMAGE 4]<br>CMS — Rum Point<br>"Mudslides at Rum Point"</div>
+            <div class="placeholder" style="height: 200px;">[GALLERY IMAGE 5]<br>CMS — Scenery<br>"Sunset over North Sound"</div>
+            <div class="placeholder" style="height: 220px;">[GALLERY IMAGE 6]<br>CMS — Stingray City<br>"An amazing experience at Kaibo"</div>
+            <div class="placeholder" style="height: 180px;">[GALLERY IMAGE 7]<br>CMS — Fishing<br>"Fighting a big one"</div>
+            <div class="placeholder" style="height: 250px;">[GALLERY IMAGE 8]<br>CMS — Scenery<br>"Crystal clear waters"</div>
+            <div class="placeholder" style="height: 200px;">[GALLERY IMAGE 9]<br>CMS — Snorkeling<br>"A great day at Starfish Point"</div>
+        </div>
+        <div class="hint" style="margin-top: 12px;">[Note: Captain Charlie will provide high-quality photos as attachments — not compressed via WhatsApp]</div>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[GALLERY CTA]</div>
+        <div class="text-center" style="padding: 20px;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Want photos like these? Book your private charter and make your own memories.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- REVIEWS PAGE -->
+<!-- ============================================================ -->
+<div id="reviews" class="page">
+    <h2 class="page-title">REVIEWS PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[REVIEWS HERO]</div>
+        <input type="text" class="edit-input mb-8" value="What Our Guests Are Saying" style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">We let our guests do the talking. Here's what real people have to say about their time with Captain Charlie.</textarea>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[FILTER / SORT - CMS Category Filter]</div>
+        <div class="flex gap-8 mb-12">
+            <span class="btn-primary" style="font-size: 10px;">All Reviews</span>
+            <span class="btn-secondary" style="font-size: 10px;">Stingray City</span>
+            <span class="btn-secondary" style="font-size: 10px;">Snorkeling</span>
+            <span class="btn-secondary" style="font-size: 10px;">Fishing</span>
+            <span class="btn-secondary" style="font-size: 10px;">Combo</span>
+        </div>
+        <div class="hint mb-8">[Card grid — pulls from Testimonials CMS collection. Each card: name, stars, trip type, quote, optional photo]</div>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="wire-box">
+        <div class="box-label">[TESTIMONIAL CARDS - CMS Collection]</div>
+        <div class="grid-2" style="gap: 16px;">
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Combo Charter | Family Group | March 2022 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="10/10 — Outstanding Trip!" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"Charlie and Ray were AWESOME! My family booked a charter to do some deep sea fishing and Stingray City. We ended up also snorkeling 'the aquarium' and visiting starfish island, which was a new experience for all 6 in our group. We all had a fantastic time, even though not everyone snorkeled or even got off the boat! Charlie and Ray were both friendly and knowledgeable about the island, marine life and boating. Overall, we felt safe with them on the boat and had an absolutely wonderful time. We would definitely book with these guys again for any boat outing."</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Deep Sea Fishing + Stingray City | Couple | Jan 2020 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Captain Charlie Is Awesome!" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"My wife and I went out for a deep sea and stingray charter with Charlie and his mate, PJ. Very professional charter company and very clean and well maintained sport fisher. Charlie and PJ went above and beyond to ensure we had a good time. We wrapped up with a sunset visit to Stingray City that was the highlight of our entire trip. We were the only boat in sight and feeding the stingrays as the sun was setting over the island — it was really, really awesome. We are 100% going out again with Charlie the next time we're in GC."</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Snorkeling + Stingray City | Guest | March 2022 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Captain Went Above and Beyond" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"We had an unbelievably good time on this excursion. The captain was friendly and knowledgeable and made us feel at home. He went above and beyond to make sure we had a great time. When I spotted a large conch shell while snorkeling he dove down to get it, brought it on board, and then cleaned it and dropped it off at our hotel the next day. He was so patient getting stingrays for us to see and hold in Stingray City. Highly recommend!"</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Combo | Friends Group | Feb 2022 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Amazing Trip!" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"We booked a day trip with Captain Charlie for snorkeling, fishing and as Captain Charlie said, a day of whatever we wanted. From the ease of pick up to all the top notch equipment you could ask for on board. We swam with the rays, snorkeled the coral gardens, saw the starfish and learned so much about Grand Cayman. Captain Charlie also climbed a tree for fresh coconuts so we had a fun snack on the way back to the marina — the perfect top-off to our day on the water."</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Deep Sea Fishing | Guest | July 2022 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Nice Boat, Nice Service, Interesting Captain" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"We went for 6 hours of deep sea fishing. The boat is very large and nice, and Captain Charlie is smart and service-oriented. We had fun and would return — he's a good captain. One person said that he's the best in Grand Cayman. (This person was a captain on another charter boat!)"</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Combo | Group of 4 | Feb 2020 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="The Dynamic Duo" style="font-weight: bold;">
+                <textarea class="edit-textarea small" style="min-height: 80px;">"A big thanks to Captain Charlie and first mate PJ! You guys are like the dynamic duo — each offering a little something throughout the day, and making our trip relaxing and fun. After diving for conch, we loved trying your freshly made conch ceviche! PJ was just a ball of energy and information, the perfect person to accompany us into Stingray City, where he dove for and played with the rays like they were his younger brothers and sisters! I'm just glad we were on YOUR boat, and not the mass of others!"</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Reef Fishing | Family with Kids | March 2020 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Awesome Reef Fishing Trip!" style="font-weight: bold;">
+                <textarea class="edit-textarea small">"Awesome reef fishing trip with Captain Charlie and PJ. Kids had a wonderful time! Seriously the cleanest boat I've ever been on. It was like brand new!"</textarea>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px;">
+                <div class="hint mb-8">★★★★★ | Reef Fishing | Family with Teenagers | Dec 2019 | TripAdvisor</div>
+                <input type="text" class="edit-input mb-8" value="Great Reef Fishing Experience!" style="font-weight: bold;">
+                <textarea class="edit-textarea small">"First class half day reef fishing trip with Captain Charlie and First Mate PJ! Knowledgeable fishermen and gracious hosts made for successful fishing and lots of fun for our family with teenagers! Would highly recommend!"</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Links -->
+    <div class="wire-box">
+        <div class="box-label">[EXTERNAL REVIEW LINKS]</div>
+        <div class="hint">Want to see even more? Check out our reviews on these platforms:</div>
+        <div class="flex gap-16" style="margin-top: 8px;">
+            <div class="placeholder" style="width: 160px; height: 50px;">[TRIPADVISOR LINK/BADGE]</div>
+            <div class="placeholder" style="width: 160px; height: 50px;">[GOOGLE REVIEWS LINK/BADGE]</div>
+        </div>
+    </div>
+
+    <div class="wire-box">
+        <div class="box-label">[REVIEWS CTA]</div>
+        <div class="text-center" style="padding: 20px;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Ready to write your own 5-star review?</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CONTACT / BOOK PAGE -->
+<!-- ============================================================ -->
+<div id="contact" class="page">
+    <h2 class="page-title">CONTACT / BOOK PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[CONTACT HERO]</div>
+        <input type="text" class="edit-input mb-8" value="Let's Get You on the Water" style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Ready to book? Have a question? Reach out however works best for you. Captain Charlie personally responds to every inquiry — usually within the hour.</textarea>
+    </div>
+
+    <!-- WhatsApp Primary -->
+    <div class="wire-box">
+        <div class="box-label">[WHATSAPP - PRIMARY CONTACT METHOD - Large &amp; Prominent]</div>
+        <div class="text-center" style="padding: 20px; border: 2px solid #333;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Most of our guests prefer WhatsApp — it's the fastest way to reach Captain Charlie and start planning your trip. Tap the button below to start a conversation.</textarea>
+            <span class="btn-primary" style="font-size: 14px; padding: 14px 28px;">[PRIMARY CTA - LARGE] WhatsApp Captain Charlie</span>
+            <div class="hint" style="margin-top: 8px;">[Opens wa.me link to start WhatsApp chat with Captain Charlie]</div>
+        </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="wire-box">
+        <div class="box-label">[BOOKING INQUIRY FORM]</div>
+        <textarea class="edit-textarea mb-12" style="min-height: 30px;">Prefer a form? No problem. Fill this out and Captain Charlie will get back to you.</textarea>
+        <div class="grid-2" style="gap: 12px;">
+            <div>
+                <div class="hint mb-8">Full Name *</div>
+                <input type="text" class="edit-input" placeholder="Full Name" style="background: #f9f9f9;">
+            </div>
+            <div>
+                <div class="hint mb-8">Email Address *</div>
+                <input type="text" class="edit-input" placeholder="Email Address" style="background: #f9f9f9;">
+            </div>
+            <div>
+                <div class="hint mb-8">Phone Number (optional)</div>
+                <input type="text" class="edit-input" placeholder="Phone Number" style="background: #f9f9f9;">
+            </div>
+            <div>
+                <div class="hint mb-8">Preferred Experience * [Dropdown]</div>
+                <input type="text" class="edit-input" value="Stingray City Tour | Snorkeling &amp; Adventures | Stingrays + Rum Point Combo | Reef Fishing | Deep Sea Fishing | Full Day Charter | Custom Experience" style="background: #f9f9f9; font-size: 10px;">
+            </div>
+            <div>
+                <div class="hint mb-8">Preferred Date [Date Picker]</div>
+                <input type="text" class="edit-input" placeholder="Select date" style="background: #f9f9f9;">
+            </div>
+            <div>
+                <div class="hint mb-8">Number of Guests [Number Field]</div>
+                <input type="text" class="edit-input" placeholder="Number of guests" style="background: #f9f9f9;">
+            </div>
+        </div>
+        <div style="margin-top: 12px;">
+            <div class="hint mb-8">Message / Special Requests [Text Area]</div>
+            <div class="placeholder" style="height: 80px;">[TEXTAREA — Message / Special Requests]</div>
+        </div>
+        <div style="margin-top: 12px;">
+            <span class="btn-primary">Send My Request</span>
+            <div class="hint">[Form submits to Captain Charlie email + triggers auto-reply confirmation to guest]</div>
+        </div>
+    </div>
+
+    <!-- Additional Contact -->
+    <div class="wire-box">
+        <div class="box-label">[ADDITIONAL CONTACT METHODS]</div>
+        <div class="grid-3">
+            <div style="border: 1px solid #ccc; padding: 16px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 8px;">[PHONE ICON]</div>
+                <input type="text" class="edit-input small mb-8" value="Phone (Click-to-Call)" style="font-weight: bold; text-align: center;">
+                <input type="text" class="edit-input small" value="345.324.1178" style="text-align: center;">
+                <div class="hint">On mobile, tapping calls directly.</div>
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 8px;">[EMAIL ICON]</div>
+                <input type="text" class="edit-input small mb-8" value="Email" style="font-weight: bold; text-align: center;">
+                <input type="text" class="edit-input small" value="[CLIENT TO PROVIDE: preferred email address]" style="text-align: center; color: #c00;">
+            </div>
+            <div style="border: 1px solid #ccc; padding: 16px; text-align: center;">
+                <div class="placeholder" style="height: 40px; margin-bottom: 8px;">[LOCATION ICON]</div>
+                <input type="text" class="edit-input small mb-8" value="Meet Us" style="font-weight: bold; text-align: center;">
+                <input type="text" class="edit-input small" value="Camana Bay Marina, Grand Cayman" style="text-align: center;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Map -->
+    <div class="wire-box">
+        <div class="box-label">[GOOGLE MAPS EMBED - Camana Bay Marina]</div>
+        <div class="placeholder" style="height: 300px;">[GOOGLE MAP EMBED]<br>Camana Bay Marina, Grand Cayman<br>Note: Show marina name only, not specific dock</div>
+    </div>
+
+    <!-- Hours & Payment -->
+    <div class="wire-box">
+        <div class="box-label">[HOURS &amp; PAYMENT INFO]</div>
+        <div class="grid-2">
+            <div>
+                <input type="text" class="edit-input mb-8" value="Hours of Operation" style="font-weight: bold;">
+                <textarea class="edit-textarea small">Open 7 days a week, Sunday through Sunday. Earliest departure: 6:00 AM (standard departure from 7:00 AM). Scheduling is flexible and based on your preference.</textarea>
+            </div>
+            <div>
+                <input type="text" class="edit-input mb-8" value="Payment Information" style="font-weight: bold;">
+                <textarea class="edit-textarea small">A 50% deposit is required to secure your booking. We accept: Cash, all major credit cards (Visa, Mastercard, American Express, Diners Club), and Zelle (for US-based customers).</textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FAQ PAGE -->
+<!-- ============================================================ -->
+<div id="faq" class="page">
+    <h2 class="page-title">FAQ PAGE WIREFRAME</h2>
+
+    <div class="wire-box">
+        <div class="box-label">[FAQ HERO]</div>
+        <input type="text" class="edit-input mb-8" value="Got Questions? We've Got Answers." style="font-size: 24px; font-weight: bold;">
+        <textarea class="edit-textarea">Everything you need to know before you book. If your question isn't here, message Captain Charlie on WhatsApp — he's happy to help.</textarea>
+    </div>
+
+    <!-- Before You Book -->
+    <div class="wire-box">
+        <div class="box-label">[FAQ CATEGORY: Before You Book - Accordion]</div>
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 12px; color: #333;">Before You Book</div>
+        <div class="hint mb-8">[Accordion component — click Q to expand/collapse A]</div>
+
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="How much does a charter cost?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Our private charters start at $900 for a 3-hour minimum — you choose your activities and how long to stay. Reef fishing starts at $1,200 for a half day, deep sea fishing at $1,500 for a half day, and full-day charters are $2,700. Deep sea fishing is $100 per additional person over 6 guests.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Do I need fishing experience?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Not at all. Captain Charlie welcomes complete beginners and experienced anglers alike. He'll teach you everything you need to know and handle the technical stuff so you can focus on having fun.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Are your charters private?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Always. Every trip is a private charter for you and your group only. No strangers, no shared boats, no schedules to follow but yours.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="How far in advance should I book?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">We recommend booking at least 2–3 days ahead, especially during peak season (December–April). Last-minute availability is sometimes possible — just send a WhatsApp and ask.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="What's the cancellation policy?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">A 50% deposit is required to secure your booking. Cancellations must be made at least 48 hours before departure. The deposit is non-refundable if cancelled within that 48-hour window.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="How many people can go on a charter?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Wild Card accommodates up to 12 guests for tours and excursions. Fishing trips are capped at 6–8 guests for comfort and space. For groups over 12, we can arrange a two-boat package.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Is there a minimum age?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Kids of all ages are welcome. The stingray and snorkeling trips are especially popular with younger children. For deep sea fishing, we generally recommend ages 5 and up, but we're flexible — just let us know your group.</textarea>
+        </div>
+    </div>
+
+    <!-- On the Water -->
+    <div class="wire-box">
+        <div class="box-label">[FAQ CATEGORY: On the Water - Accordion]</div>
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 12px; color: #333;">On the Water</div>
+
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="What should I bring?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Sunscreen (reef-safe preferred), sunglasses, a hat, a light layer or rain jacket, and a camera or phone for photos. We provide all fishing gear, snorkel equipment, and complimentary refreshments (local beers, spring water, Diet Coke, and chips).</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="What if it rains or the weather is bad?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">The Caribbean is unpredictable — a quick shower doesn't stop us. If conditions are genuinely unsafe, we'll reschedule your trip at no extra cost. Captain Charlie will always make the call with your safety in mind.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Will I get seasick?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Most of our trips stay in relatively calm waters, especially Stingray City tours and reef snorkeling. If you're concerned about motion sickness, consider taking a non-drowsy remedy before the trip. Deep sea charters go further out and can get choppier.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Can I keep the fish I catch?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Absolutely. We'll clean and fillet your catch at the dock. Many local restaurants will cook it for you the same evening — fresh-caught dinner doesn't get better than that.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Do you provide food and drinks?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Complimentary refreshments are included on every charter: local beers, bottled spring water, Diet Coke, and chips. You're welcome to bring your own food and additional drinks. For full-day trips or special occasions, food platters and catering can be arranged for an additional cost.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Will you take photos?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Yes! The crew will take photos throughout your trip at no extra charge. You're also welcome to use your own phone or camera. If you'd like a professional photographer on board, that can be arranged for an additional cost.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Is there WiFi on the boat?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Yes — Wild Card is equipped with Starlink satellite internet, so you can stay connected even out on the water.</textarea>
+        </div>
+    </div>
+
+    <!-- Practical Info -->
+    <div class="wire-box">
+        <div class="box-label">[FAQ CATEGORY: Practical Info - Accordion]</div>
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 12px; color: #333;">Practical Info</div>
+
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Where do we meet?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">We depart from Camana Bay Marina in Grand Cayman. Captain Charlie will send you exact directions after booking.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Do you offer hotel pickup?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Yes, for groups of 1–8 guests. Larger groups are asked to arrange their own transportation to Camana Bay Marina.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="How do I pay?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">A 50% deposit secures your booking. We accept cash, all major credit cards (Visa, Mastercard, Amex, Diners Club), and Zelle (for US-based customers).</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Do I need a fishing licence?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">No. Recreational fishing from a licensed charter boat does not require a separate fishing licence in the Cayman Islands.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="Is it safe for kids?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">Absolutely. Captain Charlie has been taking families with young children since 2013. Life jackets are provided for all ages, the crew keeps a careful eye on everyone, and the Stingray City sandbar is waist-deep — perfect for little ones.</textarea>
+        </div>
+        <div style="border: 1px solid #ccc; margin-bottom: 8px; padding: 12px;">
+            <input type="text" class="edit-input mb-8" value="What's the best way to contact you?" style="font-weight: bold;">
+            <textarea class="edit-textarea small">WhatsApp is the fastest way to reach Captain Charlie — most guests (especially US visitors) find it the easiest. You can also email or call at 345.324.1178.</textarea>
+        </div>
+    </div>
+
+    <!-- FAQ CTA -->
+    <div class="wire-box">
+        <div class="box-label">[FAQ CTA]</div>
+        <div class="text-center" style="padding: 20px;">
+            <textarea class="edit-textarea mb-12" style="text-align: center;">Still have questions? Captain Charlie's just a message away.</textarea>
+            <span class="btn-primary">[PRIMARY CTA] WhatsApp Captain Charlie</span>
+        </div>
+    </div>
+
+    <div class="wire-box no-border"><div class="hint text-center" style="padding: 20px 0;">[Same footer as Home page]</div></div>
+</div>
+
+</div><!-- /.container -->
+
+<!-- JAVASCRIPT -->
+<script>
+// Page Navigation
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn:not(.util)').forEach(b => b.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+// Auto-Save
+function autoSave() {
+    const inputs = document.querySelectorAll('.edit-input, .edit-textarea');
+    const data = {};
+    inputs.forEach((input, index) => {
+        data['field_' + index] = input.value;
+    });
+    localStorage.setItem('CaptainCharlie_wireframe_edits', JSON.stringify(data));
+}
+
+function loadSavedEdits() {
+    const savedData = localStorage.getItem('CaptainCharlie_wireframe_edits');
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        const inputs = document.querySelectorAll('.edit-input, .edit-textarea');
+        inputs.forEach((input, index) => {
+            if (data['field_' + index] !== undefined) {
+                input.value = data['field_' + index];
+            }
+        });
+    }
+}
+
+// Attach auto-save listeners
+document.addEventListener('DOMContentLoaded', () => {
+    loadSavedEdits();
+    document.querySelectorAll('.edit-input, .edit-textarea').forEach(input => {
+        input.addEventListener('input', autoSave);
+    });
+});
+
+// Download Edits
+function downloadEdits() {
+    const html = document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const date = new Date().toISOString().split('T')[0];
+    a.href = url;
+    a.download = 'CaptainCharlie_Wireframe_EDITED_' + date + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    alert('✅ Your edited wireframe has been downloaded!\n\nYou can:\n• Email this file back to the team\n• Keep it as a backup\n• Open it anytime to see your changes');
+}
+</script>
+
+
+
+</body></html>
